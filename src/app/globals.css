@@ -1,41 +1,51 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0a;
-  --foreground: #f5f5f5;
-  --card: #141414;
-  --border: #262626;
+  --wb-page: #EFEFEA;
+  --wb-bg: #F4F3EE;
+  --wb-surface: #FFFFFF;
+  --wb-surface-2: #FAFAF7;
+  --wb-accent: #C9FF3D;
+  --wb-accent-strong: #B8F02A;
+  --wb-accent-deep: #84A82E;
+  --wb-accent-wash: #ECFFC0;
+  --wb-ink: #14140F;
+  --wb-ink-2: #2B2B25;
+  --wb-ink-muted: #6B6B62;
+  --wb-ink-subtle: #9A9A8E;
+  --wb-on-accent: #14140F;
+  --wb-border: #E7E5DD;
+  --wb-border-soft: #EFEDE5;
+  --wb-divider: #E2E0D7;
+  --wb-good: #2E7D5B;
+  --wb-good-wash: #DDEFE3;
+  --wb-warn: #C77A1F;
+  --wb-warn-wash: #F8E7CC;
+  --wb-pr: #E64A19;
+  --wb-pr-wash: #FCE3D7;
+  --wb-r-xs: 8px;
+  --wb-r-sm: 12px;
+  --wb-r-md: 16px;
+  --wb-r-lg: 22px;
+  --wb-r-xl: 28px;
+  --wb-r-full: 9999px;
+  --wb-sh-1: 0 1px 0 rgba(20,20,15,0.04), 0 1px 2px rgba(20,20,15,0.04);
+  --wb-sh-2: 0 1px 0 rgba(20,20,15,0.04), 0 6px 16px -8px rgba(20,20,15,0.10);
+  --wb-sh-accent: 0 6px 24px -8px rgba(184, 240, 42, 0.55);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-border: var(--border);
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html,
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
 body {
-  height: 100%;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--wb-bg);
+  color: var(--wb-ink);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-input[type='number']::-webkit-inner-spin-button,
-input[type='number']::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { 0% { transform: scale(0.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
-input[type='number'] {
-  -moz-appearance: textfield;
-}
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; }
+input[type='number'] { -moz-appearance: textfield; }

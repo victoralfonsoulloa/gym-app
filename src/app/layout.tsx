@@ -3,19 +3,21 @@ import { Geist } from 'next/font/google';
 import './globals.css';
 import BottomNav from '@/components/BottomNav';
 
-const geist = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
+const geist = Geist({ variable: '--font-geist', subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'GymTrack',
-  description: 'Push Pull Legs workout tracker',
+  title: 'Workout Buddy',
+  description: 'Push Pull Legs tracker',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} h-full`}>
-      <body className="min-h-full bg-[#0a0a0a] text-white antialiased">
-        <main className="mx-auto max-w-lg pb-24">{children}</main>
-        <BottomNav />
+    <html lang="en" className={geist.variable}>
+      <body style={{ background: 'var(--wb-bg)', fontFamily: 'var(--font-geist), -apple-system, sans-serif' }}>
+        <div style={{ maxWidth: 430, margin: '0 auto', position: 'relative', minHeight: '100dvh' }}>
+          <main style={{ paddingBottom: 96 }}>{children}</main>
+          <BottomNav />
+        </div>
       </body>
     </html>
   );

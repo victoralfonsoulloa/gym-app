@@ -6,18 +6,22 @@ export interface Exercise {
   targetSets: number;
   targetReps: string;
   primaryMuscle: string;
+  defaultWeight: number;
+  defaultReps: number;
 }
 
 export interface WorkoutPlan {
   type: DayType;
   description: string;
   exercises: Exercise[];
+  duration: string;
 }
 
 export interface SetEntry {
-  weight: string;
-  reps: string;
-  completed: boolean;
+  weight: number;
+  reps: number;
+  done: boolean;
+  isPR: boolean;
 }
 
 export interface ExerciseLog {
@@ -26,6 +30,8 @@ export interface ExerciseLog {
   targetSets: number;
   targetReps: string;
   primaryMuscle: string;
+  lastWeight: number;
+  lastReps: number;
   sets: SetEntry[];
 }
 
@@ -36,6 +42,9 @@ export interface WorkoutSession {
   exercises: ExerciseLog[];
   startedAt: number;
   completedAt?: number;
+  volume?: number;
+  hasPR?: boolean;
+  prDetail?: string;
 }
 
 export interface AppStore {
